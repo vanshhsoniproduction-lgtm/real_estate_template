@@ -27,7 +27,7 @@
 <body>
   <!-- ═══════════════ GLOBAL VIDEO BACKGROUND ═══════════════ -->
   <div class="global-video-bg">
-    <video src="assets/drone.mp4" autoplay loop muted playsinline></video>
+    <video id="bg-video" poster="assets/drone-poster.jpg" autoplay loop muted playsinline preload="none"></video>
   </div>  <!-- ═══════════════ LOADING SCREEN ═══════════════ -->
   <div class="loader" id="loader">
     <div class="loader__logo">Plot<span>Saathi</span></div>
@@ -1003,6 +1003,27 @@
       const loader = document.getElementById('loader');
       if (loader) loader.classList.add('hidden');
     }, 3000);
+
+    // ── Lazy Load Background Video ──
+    window.addEventListener('load', () => {
+      const video = document.getElementById('bg-video');
+      if (video) {
+        const webmSource = document.createElement('source');
+        webmSource.src = 'assets/drone-low.webm';
+        webmSource.type = 'video/webm';
+
+        const mp4Source = document.createElement('source');
+        mp4Source.src = 'assets/drone-low.mp4';
+        mp4Source.type = 'video/mp4';
+
+        video.appendChild(webmSource);
+        video.appendChild(mp4Source);
+        video.load();
+        video.play().catch(err => {
+          console.warn("Auto-play was prevented by the browser: ", err);
+        });
+      }
+    });
 
     // ── Navbar Scroll Effect ──
     const nav = document.getElementById('nav');
